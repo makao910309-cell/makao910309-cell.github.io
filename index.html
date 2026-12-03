@@ -198,6 +198,40 @@ footer{padding:40px 0 50px;border-top:1px solid var(--line);color:var(--muted);f
   .qrbox{max-width:320px;margin:auto}
   .footer{flex-direction:column}
 }
+
+.mood-main{display:grid;grid-template-columns:1fr .88fr;gap:24px;align-items:center}
+.mood-main-copy{position:relative;z-index:2}
+.mood-main h3{margin:54px 0 14px}
+.mood-main-photo{position:relative;z-index:2;border-radius:24px;overflow:hidden;aspect-ratio:4/5;border:4px solid rgba(255,255,255,.28);box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.mood-main-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.mini-card{display:grid;grid-template-columns:1fr 112px;gap:14px;align-items:center}
+.mini-thumb{width:112px;height:132px;border-radius:18px;overflow:hidden;border:3px solid rgba(255,255,255,.9);box-shadow:0 10px 24px rgba(70,47,43,.1);position:relative;z-index:2}
+.mini-thumb img{width:100%;height:100%;object-fit:cover;object-position:center 25%;display:block}
+.look-thumb{width:100%;aspect-ratio:4/3;border-radius:18px;overflow:hidden;margin-bottom:18px;background:#fffaf6;border:1px solid var(--line);position:relative;z-index:2}
+.look-thumb img{width:100%;height:100%;object-fit:cover;object-position:center 22%;display:block;transition:transform .4s ease}
+.look:hover .look-thumb img{transform:scale(1.03)}
+.look.red .look-thumb img{object-fit:contain;background:#fff}
+.gallery-layout{display:grid;grid-template-columns:1fr 1.25fr;gap:18px;align-items:stretch}
+.video-card{position:relative;border-radius:30px;overflow:hidden;border:1px solid var(--line);background:#1f1b1b;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.video-card video{width:100%;height:100%;min-height:360px;object-fit:cover;display:block;flex:1}
+.gallery-cap{padding:14px 18px;background:rgba(255,253,249,.95);border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.gallery-cap b{font-size:14px;color:var(--ink)}
+.gallery-cap small{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--red)}
+.photo-quad{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.photo-card{border-radius:26px;overflow:hidden;border:1px solid var(--line);background:white;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.photo-card .pbox{aspect-ratio:4/5;overflow:hidden;background:#faf5ee}
+.photo-card img{width:100%;height:100%;object-fit:cover;object-position:center 25%;display:block;transition:transform .4s ease}
+.photo-card:hover img{transform:scale(1.03)}
+@media(max-width:850px){
+  .mood-main{grid-template-columns:1fr}
+  .mood-main h3{margin:40px 0 12px}
+  .mood-main-photo{aspect-ratio:4/4.2}
+  .mini-card{grid-template-columns:1fr 96px}
+  .mini-thumb{width:96px;height:112px}
+  .gallery-layout{grid-template-columns:1fr}
+  .photo-quad{grid-template-columns:repeat(2,1fr);gap:12px}
+}
+
 </style>
 </head>
 <body>
@@ -266,21 +300,36 @@ footer{padding:40px 0 50px;border-top:1px solid var(--line);color:var(--muted);f
 
       <div class="moodboard">
         <div class="mood-main">
-          <div class="mood-label">SANTA RED · SOFT LIGHT</div>
-          <h3>A warm little<br>Christmas story.</h3>
-          <p>
-            강한 상업적 빨강 대신 채이의 산타 룩처럼 조금 톤 다운된 레드와
-            크림 컬러를 중심으로 구성해, 광고 카탈로그보다 가족의 겨울 앨범에 가까운 분위기를 만들었습니다.
-          </p>
+          <div class="mood-main-copy">
+            <div class="mood-label">SANTA RED · SOFT LIGHT</div>
+            <h3>A warm little<br>Christmas story.</h3>
+            <p>
+              강한 상업적 빨강 대신 채이의 산타 룩처럼 조금 톤 다운된 레드와
+              크림 컬러를 중심으로 구성해, 광고 카탈로그보다 가족의 겨울 앨범에 가까운 분위기를 만들었습니다.
+            </p>
+          </div>
+          <div class="mood-main-photo">
+            <img src="media/santa-seoul.jpg" alt="서울 야경과 산타 채이" loading="lazy">
+          </div>
         </div>
         <div class="mood-stack">
           <div class="mini-card knit">
-            <h3>Cream Knit</h3>
-            <p>크림 니트와 화이트 룩에서 가져온 부드럽고 깨끗한 질감.</p>
+            <div>
+              <h3>Cream Knit</h3>
+              <p>크림 니트와 화이트 룩에서 가져온 부드럽고 깨끗한 질감.</p>
+            </div>
+            <div class="mini-thumb">
+              <img src="media/cream-smile.jpg" alt="크림 도트 룩의 채이 미소" loading="lazy">
+            </div>
           </div>
           <div class="mini-card pastel">
-            <h3>Soft Pastel</h3>
-            <p>민트·핑크·옅은 옐로처럼 신생아 시기의 편안한 파스텔 톤.</p>
+            <div>
+              <h3>Soft Pastel</h3>
+              <p>민트·핑크·옅은 옐로처럼 신생아 시기의 편안한 파스텔 톤.</p>
+            </div>
+            <div class="mini-thumb">
+              <img src="media/pastel-pink.jpg" alt="핑크 파스텔 룩의 채이" loading="lazy">
+            </div>
           </div>
         </div>
       </div>
@@ -293,18 +342,21 @@ footer{padding:40px 0 50px;border-top:1px solid var(--line);color:var(--muted);f
       <h2>채이에게 잘 어울리는 세 가지 룩</h2>
       <div class="looks">
         <article class="look red">
+          <div class="look-thumb"><img src="media/santa-gift.jpg" alt="선물을 든 산타 채이" loading="lazy"></div>
           <div class="look-num">01</div>
           <h3>Christmas Baby</h3>
           <p>산타 의상, 크리스마스 선물, 눈 배경처럼 시즌성이 분명한 캠페인과 화보.</p>
           <small>Santa red · Snow · Gift</small>
         </article>
         <article class="look cream">
+          <div class="look-thumb"><img src="media/knit-hand.jpg" alt="노란 니트 롬퍼를 입은 채이" loading="lazy"></div>
           <div class="look-num">02</div>
           <h3>Soft Knit Baby</h3>
           <p>크림 니트, 화이트 롬퍼, 포근한 침구처럼 얼굴과 피부 톤이 자연스럽게 살아나는 촬영.</p>
           <small>Cream · Beige · Soft texture</small>
         </article>
         <article class="look mint">
+          <div class="look-thumb"><img src="media/pastel-nap.jpg" alt="파스텔 롬퍼를 입고 잠든 채이" loading="lazy"></div>
           <div class="look-num">03</div>
           <h3>Daily Pastel</h3>
           <p>민트, 핑크, 라이트블루 등 채이의 일상 사진과 잘 어울리는 담백한 베이비 라이프스타일.</p>
@@ -318,6 +370,44 @@ footer{padding:40px 0 50px;border-top:1px solid var(--line);color:var(--muted);f
           <p>뀰채이 Instagram의 일상과 모델 포트폴리오를 함께 확인할 수 있습니다.</p>
         </div>
         <a href="https://www.instagram.com/kkyulchae2_/" target="_blank" rel="noopener">@kkyulchae2_ ↗</a>
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="gallery">
+    <div class="wrap">
+      <div class="kicker">MOMENTS &amp; GALLERY</div>
+      <h2>채이의 겨울과 일상 순간들</h2>
+      <p class="intro-note">
+        크리스마스 콘셉트 화보부터 포근한 일상의 표정까지, 채이의 자연스러운 무드를 한자리에 모았습니다.
+      </p>
+      <div class="gallery-layout">
+        <div class="video-card">
+          <video src="media/chae2-moment.mp4" poster="media/santa-wave.jpg" autoplay muted loop playsinline controls preload="metadata"></video>
+          <div class="gallery-cap">
+            <b>Chae2’s Motion Clip</b>
+            <small>VIDEO · MOMENT</small>
+          </div>
+        </div>
+        <div class="photo-quad">
+          <figure class="photo-card" style="margin:0">
+            <div class="pbox"><img src="media/santa-snowball.jpg" alt="눈밭에서 노는 산타 채이" loading="lazy"></div>
+            <figcaption class="gallery-cap"><b>Snowball Play</b><small>WINTER</small></figcaption>
+          </figure>
+          <figure class="photo-card" style="margin:0">
+            <div class="pbox"><img src="media/santa-wave.jpg" alt="손 흔드는 산타 채이" loading="lazy"></div>
+            <figcaption class="gallery-cap"><b>Hello, Santa Chae2</b><small>CHRISTMAS</small></figcaption>
+          </figure>
+          <figure class="photo-card" style="margin:0">
+            <div class="pbox"><img src="media/warm-hands.jpg" alt="엄마 아빠 손을 잡은 채이" loading="lazy"></div>
+            <figcaption class="gallery-cap"><b>Warm Hands</b><small>DAILY</small></figcaption>
+          </figure>
+          <figure class="photo-card" style="margin:0">
+            <div class="pbox"><img src="media/daily-cry.jpg" alt="찡긋 우는 귀여운 채이" loading="lazy"></div>
+            <figcaption class="gallery-cap"><b>Little Moods</b><small>CANDID</small></figcaption>
+          </figure>
+        </div>
       </div>
     </div>
   </section>
