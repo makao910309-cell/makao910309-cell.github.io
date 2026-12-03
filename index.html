@@ -46,6 +46,15 @@ footer{padding-bottom:175px!important}
 .guest-post-head small{font-size:11px;color:var(--muted)}
 .guest-post-card img{width:100%;max-height:240px;object-fit:cover;border-radius:14px;display:block}
 .guest-post-card p{margin:0;font-size:13.5px;line-height:1.65;color:#4a4140;white-space:pre-wrap;word-break:break-word}
+.post-cover{position:relative}
+.post-badges{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;gap:6px;pointer-events:none}
+.post-badge{padding:4px 9px;border-radius:999px;font-size:11px;font-weight:850;background:rgba(24,18,18,.74);color:#fff;backdrop-filter:blur(6px)}
+.post-badge.mood{background:rgba(255,253,249,.92);color:var(--red);border:1px solid rgba(159,52,64,.16)}
+.post-meta-row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+.post-meta-row span{font-size:11px;color:var(--muted);font-weight:700}
+.post-modal-cover{width:100%;max-height:360px;object-fit:cover;border-radius:18px;margin-bottom:14px;display:block}
+.post-modal-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.post-modal-tag{padding:5px 10px;border-radius:999px;font-size:12px;font-weight:800;background:#f7ece9;color:var(--red)}
 @media(max-width:850px){.hero-photo{min-height:470px;gap:24px}}
 @media(max-width:720px){.guest-board-grid{grid-template-columns:1fr}.cloud{width:220px!important}footer{padding-bottom:160px!important}}
 </style>
@@ -140,5 +149,190 @@ document.getElementById('cloudBoardTop')?.addEventListener('click',openGuestBoar
 document.getElementById('cloudTrack')?.addEventListener('click',()=>{if(getGuests().length)openGuestBoard();else openModal('guestModal');});
 document.getElementById('guestBoardWriteBtn')?.addEventListener('click',()=>{closeModal('guestBoardModal');openModal('guestModal');});
 document.getElementById('guestSubmit')?.addEventListener('click',()=>setTimeout(renderGuestBoard,0));
+
+const IG_CATEGORIES=[
+  {id:'all',ko:'전체 (12)',en:'All (12)',ja:'すべて (12)'},
+  {id:'photo_concept',ko:'📷 사진 · 겨울·컨셉',en:'📷 Photo · Winter & Concept',ja:'📷 写真・冬/コンセプト'},
+  {id:'photo_milestone',ko:'📷 사진 · 성장·나눔',en:'📷 Photo · Milestones',ja:'📷 写真・成長/記念'},
+  {id:'photo_daily',ko:'📷 사진 · 포근한 일상',en:'📷 Photo · Cozy Daily',ja:'📷 写真・日常'},
+  {id:'video_reels',ko:'🎬 영상 · 릴스',en:'🎬 Video · Reels',ja:'🎬 動画・リール'}
+];
+const IG_POSTS=[
+  {
+    id:'ig_04',cat:'photo_concept',media:'photo',mediaLabel:'📷 사진',mood:'❄️ 겨울 컨셉',
+    date:'2026.12.01',cover:'media/ig/04_DgbkwZwkxqH.jpg',
+    url:'https://www.instagram.com/kkyulchae2_/p/DgbkwZwkxqH/',
+    title:'화이트 크리스마스 겨울 배경화면 모음',
+    enTitle:'White Christmas Winter Mood',
+    jaTitle:'ホワイトクリスマス冬コレクション',
+    summary:'하얀 케이크 위 눈사람과 나란히 선 채이 미니어처. 채이의 첫 겨울이 화이트 크리스마스였으면 하는 마음을 담은 시즌 컨셉 컷.',
+    body:'채이 겨울 배경화면 모음 zip. 채이의 첫 겨울이 화이트 크리스마스였으면 좋겠다는 마음을 담은 포근한 겨울 컨셉 화보입니다.'
+  },
+  {
+    id:'ig_05',cat:'video_reels',media:'video',mediaLabel:'🎬 영상 릴스',mood:'👀 러블리 클로즈업',
+    date:'2026.11.27',cover:'media/ig/05_DgRXnGPTInQ_vid.jpg',
+    url:'https://www.instagram.com/kkyulchae2_/reel/DgRXnGPTInQ/',
+    title:'초롱초롱 눈맞춤 클로즈업 릴스',
+    enTitle:'Close-up Eye Contact Reel',
+    jaTitle:'きらきらアイコンタクトリール',
+    summary:'카메라를 또렷하게 바라보는 사랑스러운 표정 변화가 담긴 생생한 영상 클립.',
+    body:'똘망똘망한 눈빛으로 카메라와 교감하는 순간을 담은 클로즈업 릴스 영상입니다.'
+  },
+  {
+    id:'ig_06',cat:'photo_concept',media:'photo',mediaLabel:'📷 사진',mood:'🎄 크리스마스 컨셉',
+    date:'2026.11.24',cover:'media/ig/06_DgJWROITyYC.jpg',
+    url:'https://www.instagram.com/kkyulchae2_/p/DgJWROITyYC/',
+    title:'서울 야경 위 채이 산타의 선물 배달',
+    enTitle:'Seoul Night Sky Santa Concept',
+    jaTitle:'ソウルの夜景とチェイサンタ',
+    summary:'눈 내리는 서울 야경과 루돌프, 커다란 선물 자루를 든 채이 산타의 동화 같은 크리스마스 비주얼.',
+    body:'Merry Christmas 무드가 가득한 겨울 스페셜 컨셉 컷으로, 시즌 화보·기프트 캠페인 분위기를 잘 보여줍니다.'
+  },
+  {
+    id:'ig_07',cat:'photo_daily',media:'photo',mediaLabel:'📷 사진',mood:'☁️ 포근한 일상',
+    date:'2026.11.23',cover:'media/ig/07_DgHPzSUkzWs.jpg',
+    url:'https://www.instagram.com/kkyulchae2_/p/DgHPzSUkzWs/',
+    title:'품 안에서 곤히 잠든 포근한 오후',
+    enTitle:'Cozy Afternoon Nap',
+    jaTitle:'腕の中でぐっすりお昼寝',
+    summary:'따뜻한 품에 안겨 입술을 오물거리며 단잠에 빠진 자연스러운 영아 일상컷.',
+    body:'편안한 일상 속 아기 특유의 순수하고 포근한 분위기가 담긴 사진입니다.'
+  },
+  {
+    id:'ig_08',cat:'video_reels',media:'video',mediaLabel:'🎬 영상 릴스',mood:'🐴 놀이·육아템',
+    date:'2026.11.23',cover:'media/ig/08_DgHMgL_zmlM_vid.jpg',
+    url:'https://www.instagram.com/kkyulchae2_/reel/DgHMgL-zmlM/',
+    title:'바운서 위 말 인형 친구들과 모빌 놀이',
+    enTitle:'Bouncer & Horse Mobile Play Reel',
+    jaTitle:'バウンサーとおもちゃ遊びリール',
+    summary:'핑크 롬퍼를 입고 바운서에서 말띠 아기 인형 모빌을 바라보는 육아용품·실내 일상 릴스.',
+    body:'바운서, 아기 모빌, 실내복 등 육아용품 협업에 참고하기 좋은 실제 사용 무드 영상입니다.'
+  },
+  {
+    id:'ig_09',cat:'photo_daily',media:'photo',mediaLabel:'📷 사진',mood:'🤍 내추럴 일상',
+    date:'2026.11.17',cover:'media/ig/09_Df3Yvmck_KF.jpg',
+    url:'https://www.instagram.com/kkyulchae2_/p/Df3Yvmck-KF/',
+    title:'엄마 손길에 사르르, 볼 톡톡 일상컷',
+    enTitle:'Gentle Touch Daily Moment',
+    jaTitle:'ママの手とほっぺの日常',
+    summary:'"엄마, 왜 또 칭얼거려?" 유쾌한 한 줄과 함께 담긴 보호자와의 교감 컷.',
+    body:'보호자 동반 교감 촬영이나 스킨케어·베이비 케어 무드에 잘 어울리는 자연스러운 일상 사진입니다.'
+  },
+  {
+    id:'ig_10',cat:'photo_concept',media:'photo',mediaLabel:'📷 사진',mood:'🎀 러블리 컨셉',
+    date:'2026.11.17',cover:'media/ig/10_Df3Ln4jk1td.jpg',
+    url:'https://www.instagram.com/kkyulchae2_/p/Df3Ln4jk1td/',
+    title:'핑크 바니 · 러블리 I LOVE 컨셉 화보',
+    enTitle:'Pink Bunny Pastel Studio Look',
+    jaTitle:'ピンクバニー・パステルスタジオ',
+    summary:'파스텔 핑크 배경 위 니트 소품과 토끼 보넷을 매치한 사랑스러운 스튜디오 룩.',
+    body:'유아 의류, 니트 소품, 파스텔 톤 브랜드 룩북에 잘 어울리는 화사한 스튜디오 컨셉 사진입니다.'
+  },
+  {
+    id:'ig_11',cat:'video_reels',media:'video',mediaLabel:'🎬 영상 릴스',mood:'🎵 수면·감성',
+    date:'2026.11.07',cover:'media/ig/11_DfeE9Ccz1sS_vid.jpg',
+    url:'https://www.instagram.com/kkyulchae2_/reel/DfeE9Ccz1sS/',
+    title:'우리 채이 플레이리스트 · 꿀잠 감성 릴스',
+    enTitle:'Our Chaei Playlist Sleep Reel',
+    jaTitle:'チェイのおやすみプレイリスト',
+    summary:'포근한 베개 위 곤히 잠든 모습에 음악 플레이어 UI를 더한 감성 수면 릴스.',
+    body:'침구류·수면용품·감성 육아 브랜드 협업에 어울리는 잔잔한 무드의 영상입니다.'
+  },
+  {
+    id:'ig_12',cat:'video_reels',media:'video',mediaLabel:'🎬 영상 릴스',mood:'🎈 성장 기념',
+    date:'2026.11.06',cover:'media/ig/12_DfZx_rDT3Ci_vid.jpg',
+    url:'https://www.instagram.com/kkyulchae2_/reel/DfZx-rDT3Ci/',
+    title:'Happy 50 Days · 50일 기념 풍선 릴스',
+    enTitle:'Happy 50 Days Balloon Reel',
+    jaTitle:'生後50日記念バルーンリール',
+    summary:'고깔모자와 핑크 풍선으로 채이의 50일을 축하한 밝고 경쾌한 성장 기념 영상.',
+    body:'기념일 홈스냅, 파티 소품, 베이비 룩 무드를 한눈에 볼 수 있는 50일 기념 릴스입니다.'
+  },
+  {
+    id:'ig_01',cat:'photo_milestone',media:'photo',mediaLabel:'📷 사진',mood:'🤍 나눔·활동',
+    date:'2026.10.21',cover:'media/ig/01_DeyNA43E7QQ.jpg',
+    url:'https://www.instagram.com/kkyulchae2_/p/DeyNA43E7QQ/',
+    title:'따뜻한 나눔, 울산 남구가족센터 후원품 전달식',
+    enTitle:'Warm Sharing at Ulsan Nam-gu Family Center',
+    jaTitle:'蔚山南区家族センター寄付活動',
+    summary:'가족과 함께한 의미 있는 육아지원 물품 후원 전달식 기록.',
+    body:'지역 사회와 함께한 따뜻한 나눔 활동 기록 사진입니다.'
+  },
+  {
+    id:'ig_02',cat:'photo_milestone',media:'photo',mediaLabel:'📷 사진',mood:'🎈 성장 기념',
+    date:'2026.10.17',cover:'media/ig/02_DemDSvjExmT.jpg',
+    url:'https://www.instagram.com/2.jiwo3o/p/DemDSvjExmT/',
+    title:'태어난 지 30일 기념 1st 풍선 촬영',
+    enTitle:'30 Days Milestone Balloon Shoot',
+    jaTitle:'生後30日記念バルーン撮影',
+    summary:'아빠 품에 안겨 숫자 1·하트 풍선과 함께 남긴 30일 기념 홈스냅.',
+    body:'2026.10.17 태어난 지 30일을 기념해 가족이 함께 기록한 사랑스러운 성장 스냅입니다.'
+  },
+  {
+    id:'ig_03',cat:'photo_milestone',media:'photo',mediaLabel:'📷 사진',mood:'🌱 신생아 기록',
+    date:'2026.09.22',cover:'media/ig/03_DdnjcNLE4Qy.jpg',
+    url:'https://www.instagram.com/kkyulchae2_/p/DdnjcNLE4Qy/',
+    title:'세상 첫 순간, 신생아실 하품 기록',
+    enTitle:'First Newborn Days Yawn',
+    jaTitle:'新生児室での初めての記録',
+    summary:'2026년 9월 18일 탄생 직후, 신생아실에서 포착한 첫 하품 순간.',
+    body:'배냇저고리를 입고 하품하는 신생아 시절의 소중한 첫 기록입니다.'
+  }
+];
+
+function renderPostFilters(){
+  let f=document.getElementById('postFilters');
+  if(!f)return;
+  f.innerHTML='';
+  IG_CATEGORIES.forEach(c=>{
+    let b=document.createElement('button');
+    b.className='filter-btn'+(activeFilter===c.id?' active':'');
+    b.textContent=c[lang]||c.ko;
+    b.onclick=()=>{activeFilter=c.id;renderPostFilters();renderPosts();};
+    f.appendChild(b);
+  });
+}
+
+function renderPosts(){
+  let g=document.getElementById('postGrid');
+  if(!g)return;
+  const adminPosts=getPosts().filter(p=>p.status==='published').map(p=>({
+    id:p.id,cat:'photo_daily',media:'photo',mediaLabel:'📝 소식',mood:menuName(p.category),
+    date:formatGuestDate(p.date).slice(0,10),cover:p.cover,url:'',
+    title:p.title,enTitle:p.title,jaTitle:p.title,
+    summary:stripHTML(p.body),body:p.body,isHtml:true
+  }));
+  const allPosts=[...adminPosts,...IG_POSTS];
+  const filtered=allPosts.filter(p=>activeFilter==='all'||p.cat===activeFilter);
+  g.innerHTML='';
+  if(!filtered.length){
+    g.innerHTML=`<div class="post-empty">${lang==='ko'?'해당 분류의 게시물이 없습니다.':lang==='en'?'No posts in this category.':'該当する投稿がありません。'}</div>`;
+    return;
+  }
+  filtered.forEach(p=>{
+    const t=lang==='en'?(p.enTitle||p.title):lang==='ja'?(p.jaTitle||p.title):p.title;
+    let c=document.createElement('article');
+    c.className='post-card';
+    c.innerHTML=`<div class="post-cover">${p.cover?`<img src="${p.cover}" alt="${esc(t)}" loading="lazy">`:'✦'}<div class="post-badges"><span class="post-badge">${esc(p.mediaLabel)}</span><span class="post-badge mood">${esc(p.mood)}</span></div></div><div class="post-body"><div class="post-meta-row"><small>${esc(p.mood)}</small><span>${esc(p.date)}</span></div><h3>${esc(t)}</h3><p>${esc(p.summary)}</p></div>`;
+    c.onclick=()=>openIgOrAdminPost(p);
+    g.appendChild(c);
+  });
+}
+
+function openIgOrAdminPost(p){
+  const t=lang==='en'?(p.enTitle||p.title):lang==='ja'?(p.jaTitle||p.title):p.title;
+  document.getElementById('postDetailCat').textContent=`${p.mediaLabel} · ${p.mood} · ${p.date}`;
+  document.getElementById('postDetailTitle').textContent=t;
+  const bodyEl=document.getElementById('postDetailBody');
+  const imgHtml=p.cover?`<img class="post-modal-cover" src="${p.cover}" alt="${esc(t)}">`:'';
+  const tagsHtml=`<div class="post-modal-tags"><span class="post-modal-tag">${esc(p.mediaLabel)}</span><span class="post-modal-tag">${esc(p.mood)}</span></div>`;
+  const textHtml=p.isHtml?p.body:`<p style="line-height:1.75;color:#4a4140">${esc(p.body)}</p>`;
+  const linkHtml=p.url?`<div style="margin-top:16px"><a class="btn btn-primary" href="${esc(p.url)}" target="_blank" rel="noopener">${lang==='en'?'View Original on Instagram ↗':lang==='ja'?'Instagramで見る ↗':'Instagram 원본 보기 ↗'}</a></div>`:'';
+  bodyEl.innerHTML=imgHtml+tagsHtml+textHtml+linkHtml;
+  openModal('postModal');
+}
+
+renderPostFilters();
+renderPosts();
 </script>
 </body></html>
